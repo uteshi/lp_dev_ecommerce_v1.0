@@ -6,6 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Gabriel Utsch | Gestão e Soluções em E-commerce (beta)</title>
 <meta name="description" content="E-commerces que vendem, potencializados por IA. Desenvolvimento, automação e gestão de marketplaces para o seu negócio escalar.">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Josefin+Sans:wght@400;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -125,6 +128,27 @@ p.body strong{color:#fff}
 .step b{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:28px;background:#101014;border:2px solid var(--vio);box-shadow:0 0 26px rgba(168,85,247,.5);margin-bottom:20px;position:relative;z-index:1}
 .step h3{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:30px;margin-bottom:8px}
 .step p{color:var(--mut);font-size:15px}
+
+/* blog */
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+@media(max-width:960px){.posts{grid-template-columns:1fr}}
+.post{border:1px solid var(--line);background:var(--panel);border-radius:26px;overflow:hidden;backdrop-filter:blur(12px);transition:transform .35s,border-color .35s;display:flex;flex-direction:column}
+.post:hover{transform:translateY(-8px);border-color:rgba(34,211,238,.55)}
+.post img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.post .pb{padding:26px;display:flex;flex-direction:column;flex:1}
+.post .tag{font-family:"Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.2em;font-size:11px;font-weight:700;color:var(--cya)}
+.post h3{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:30px;line-height:1.08;margin:12px 0 10px}
+.post p{color:var(--mut);font-size:15px;flex:1}
+.post a{margin-top:20px;font-family:"Josefin Sans",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:13px;text-decoration:none;color:#fff;border-bottom:2px solid var(--vio);padding-bottom:3px;align-self:flex-start}
+/* como trabalho */
+.process{margin-top:52px;position:relative;padding-left:34px}
+.process::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--ind),var(--vio),var(--cya));opacity:.55}
+.pstep{position:relative;padding:0 0 44px 34px}
+.pstep:last-child{padding-bottom:6px}
+.pstep::before{content:"";position:absolute;left:-34px;top:6px;width:24px;height:24px;border-radius:50%;background:#101014;border:2px solid var(--vio);box-shadow:0 0 20px rgba(168,85,247,.65)}
+.pstep .num{font-family:"Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.24em;font-size:12px;font-weight:700;color:var(--cya)}
+.pstep h3{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:36px;line-height:1.05;margin:6px 0 8px}
+.pstep p{color:var(--mut);font-size:16px;max-width:680px}
 /* form */
 form{border:1px solid var(--line);background:var(--panel);border-radius:32px;padding:clamp(28px,5vw,52px);backdrop-filter:blur(14px);margin-top:44px}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -253,6 +277,45 @@ footer{border-top:1px solid var(--line);background:rgba(9,9,11,.7);backdrop-filt
     </div>
   </section>
 
+
+  <!-- INICIO: ultimos posts do blog (regenerar a partir de /blog/feed.xml) -->
+  <section id="blog" data-mood="blog">
+    <p class="kicker rv">Blog Uteshi</p>
+    <h2 class="split">Últimos posts do <span class="grad">blog.</span></h2>
+    <p class="lead rv">Conteúdo prático de e-commerce, gestão e IA, publicado todo dia a partir da operação real.</p>
+    <div class="posts">
+      <article class="post rv">
+        <img src="/blog/assets/img/blog-estatico-ou-wordpress-800.webp" width="800" height="450" alt="Dona de pequeno negócio comparando o layout de um site no notebook ao decidir entre site estático e WordPress" loading="lazy">
+        <div class="pb">
+          <span class="tag">Tecnologia · 24 de dez de 2026</span>
+          <h3>Site estático ou WordPress: como escolher sem pagar manutenção à toa</h3>
+          <p>A escolha não é técnica, é de rotina e custo: quem edita, quem cuida da manutenção e quanto isso soma em três anos.</p>
+          <a href="/blog/site-estatico-ou-wordpress-como-escolher/">Ler post →</a>
+        </div>
+      </article>
+      <article class="post rv">
+        <img src="/blog/assets/img/prompt-whatsapp-atendimento-800.webp" width="800" height="450" alt="Empreendedora respondendo clientes no celular em atendimento no WhatsApp para pequenos negócios" loading="lazy">
+        <div class="pb">
+          <span class="tag">Prompts · 23 de dez de 2026</span>
+          <h3>Prompt pronto para atendimento no WhatsApp</h3>
+          <p>Cole as perguntas que seus clientes mais fazem e receba respostas curtas, no seu tom, prontas para salvar no WhatsApp Business.</p>
+          <a href="/blog/prompt-atendimento-whatsapp-pequenos-negocios/">Ler post →</a>
+        </div>
+      </article>
+      <article class="post rv">
+        <img src="/blog/assets/img/vender-shopee-anuncio-800.webp" width="800" height="450" alt="Vendedora fotografando produto para anúncio na Shopee com celular em tripé e caixas de envio ao lado" loading="lazy">
+        <div class="pb">
+          <span class="tag">E-commerce · 23 de dez de 2026</span>
+          <h3>Como vender mais na Shopee sem baixar o preço</h3>
+          <p>Preço é o último suspeito. Antes de baixar, audite foto de capa, título, descrição, variações, frete e reputação nesta ordem.</p>
+          <a href="/blog/como-vender-mais-na-shopee-sem-baixar-preco/">Ler post →</a>
+        </div>
+      </article>
+    </div>
+    <a class="btn ghost rv" href="/blog/" style="margin-left:0">Ver todos os posts</a>
+  </section>
+  <!-- FIM: ultimos posts do blog -->
+
   <section data-mood="escala">
     <p class="kicker rv">Diagnóstico</p>
     <h2 class="split">Por que o seu e-commerce não <span class="grad">escala?</span></h2>
@@ -287,6 +350,19 @@ footer{border-top:1px solid var(--line);background:rgba(9,9,11,.7);backdrop-filt
       <div class="step rv"><b>02</b><h3>Estruturação</h3><p>Criação da loja, design de interface, cadastro técnico de produtos (SEO) e configuração de pagamento.</p></div>
       <div class="step rv"><b>03</b><h3>Automação</h3><p>Conexão de ponta a ponta: integração com ERP, controle de estoque e réguas de e-mail.</p></div>
       <div class="step rv"><b>04</b><h3>Escala</h3><p>Monitoramento de conversão, otimização contínua da jornada do cliente e gestão baseada em dados reais.</p></div>
+    </div>
+  </section>
+
+
+  <section id="como-trabalho" data-mood="processo">
+    <p class="kicker rv">Prova de processo</p>
+    <h2 class="split">Como eu <span class="grad">trabalho.</span></h2>
+    <p class="lead rv">Sem promessa milagrosa: método claro, decisão por dados e acompanhamento próximo do início ao depois.</p>
+    <div class="process">
+      <div class="pstep rv"><span class="num">Passo 01</span><h3>Diagnóstico</h3><p>Entendo o negócio, a operação atual e onde está o gargalo: site, marketplace, atendimento ou gestão. Nada é proposto antes de olhar os números e a rotina real.</p></div>
+      <div class="pstep rv"><span class="num">Passo 02</span><h3>Estratégia</h3><p>Desenho o caminho com prioridade e custo claros: o que fazer primeiro, o que esperar e o que não vale a pena agora. Você aprova antes de qualquer construção.</p></div>
+      <div class="pstep rv"><span class="num">Passo 03</span><h3>Construção</h3><p>Site, loja ou automação saem do papel com visual aprovado por você, performance conferida no celular e tudo testado antes de ir ao ar.</p></div>
+      <div class="pstep rv"><span class="num">Passo 04</span><h3>Acompanhamento</h3><p>Depois da entrega, monitoro resultado, ajusto o que os dados mostrarem e deixo a operação documentada para não depender de memória de ninguém.</p></div>
     </div>
   </section>
 
@@ -414,6 +490,8 @@ var moods={
   oraculo:["#4c1d95","#a21caf","#1e3a8a"],
   escala:["#3b0764","#7e22ce","#7c2d12"],
   mapa:["#172554","#5b21b6","#0f766e"],
+  blog:["#082f49","#155e75","#312e81"],
+  processo:["#1e1b4b","#7e22ce","#164e63"],
   contato:["#431407","#9a3412","#713f12"]
 };
 var root=document.documentElement;
