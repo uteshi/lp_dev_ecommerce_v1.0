@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Oráculo — protótipo</title>
+<meta name="description" content="Protótipo do Oráculo: 3 perguntas sobre e-commerce, gestão e IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Josefin+Sans:wght@600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09090b;color:#fafafa;font-family:Montserrat,system-ui,sans-serif;line-height:1.55}
+main{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+.badge{display:inline-block;font-family:"Josefin Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;color:#a5b4fc;border:1px solid #27272a;border-radius:999px;padding:6px 12px;background:#18181b}
+h1{font-family:"Bebas Neue",sans-serif;font-size:clamp(2.4rem,9vw,4rem);line-height:1;margin:14px 0 6px;background:linear-gradient(90deg,#818cf8,#c084fc,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+p.lead{color:#d4d4d8;margin:0 0 20px}
+.card{background:#18181b;border:1px solid #27272a;border-radius:20px;padding:18px}
+.wishes{display:flex;align-items:center;gap:10px;font-family:"Josefin Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;color:#a1a1aa;margin-bottom:14px}
+.dot{width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#22d3ee);box-shadow:0 0 12px #6366f188}
+.dot.off{background:#27272a;box-shadow:none}
+#log{display:flex;flex-direction:column;gap:10px;min-height:120px;margin-bottom:14px}
+.msg{max-width:88%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{align-self:flex-end;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border-bottom-right-radius:4px}
+.genie{align-self:flex-start;background:#09090b;border:1px solid #27272a;border-bottom-left-radius:4px}
+form{display:flex;gap:8px}
+input{flex:1;min-width:0;background:#09090b;border:1px solid #3f3f46;color:#fafafa;border-radius:12px;padding:12px;font:inherit}
+input:focus{outline:2px solid #6366f1;outline-offset:1px}
+button{font-family:"Josefin Sans",sans-serif;font-weight:700;letter-spacing:.04em;border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(135deg,#6366f1,#a855f7,#06b6d4);color:#fff;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.cta{display:none;margin-top:16px;padding:16px;border:1px solid #4338ca;border-radius:16px;background:#1e1b4b55}
+.cta a{display:inline-block;margin:8px 8px 0 0;padding:11px 16px;border-radius:12px;background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;text-decoration:none;font-weight:700}
+.cta a.alt{background:#09090b;border:1px solid #3f3f46}
+small{color:#a1a1aa}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<main>
+<span class="badge">Protótipo · assistente virtual</span>
+<h1>Oráculo</h1>
+<p class="lead">Você tem <strong>3 perguntas</strong> sobre e-commerce, gestão de negócio ou IA aplicada. Pergunta fora do tema não conta. Depois, o caminho é falar direto com o Gabriel.</p>
+<section class="card" aria-label="Chat com o Oráculo">
+<div class="wishes" aria-live="polite"><span id="dots" aria-hidden="true"></span><span id="wishText">3 perguntas restantes hoje</span></div>
+<div id="log" aria-live="polite" aria-label="Conversa">
+<div class="msg genie">Sou o Oráculo, assistente virtual do Gabriel. Você tem 3 perguntas sobre vender online, gestão do seu negócio ou IA na prática. Use bem.</div>
+</div>
+<form id="f">
+<label class="sr" for="q">Sua pergunta</label>
+<input id="q" maxlength="400" autocomplete="off" placeholder="Ex.: como vender mais na Shopee sem baixar preço?" required>
+<button id="send" type="submit">Perguntar</button>
+</form>
+<div class="cta" id="cta">
+<strong>Suas perguntas acabaram por hoje.</strong><br>
+<small>Para continuar a conversa com o Gabriel, use o formulário ou o WhatsApp. Ele responde pessoalmente.</small><br>
+<a href="/#contato">Ir para o formulário</a><a class="alt" href="/seu-negocio">Ver pacotes</a>
+</div>
+</section>
+<p><small>Assistente virtual com respostas automáticas e conhecimento público do site. Não compartilhe dados pessoais ou senhas aqui.</small></p>
+</main>
+<script>
+const log=document.getElementById('log'),form=document.getElementById('f'),q=document.getElementById('q'),
+send=document.getElementById('send'),cta=document.getElementById('cta'),
+dots=document.getElementById('dots'),wishText=document.getElementById('wishText');
+let id=localStorage.getItem('genio-id');
+if(!id){id=(crypto.randomUUID?crypto.randomUUID():'id-'+Date.now()+'-'+Math.random().toString(36).slice(2));localStorage.setItem('genio-id',id);}
+let remaining=3;
+function paint(){dots.innerHTML='';for(let i=0;i<3;i++){const d=document.createElement('span');d.className='dot'+(i<remaining?'':' off');d.style.display='inline-block';d.style.marginRight='6px';dots.appendChild(d);}
+wishText.textContent=remaining>0?remaining+(remaining===1?' pergunta restante hoje':' perguntas restantes hoje'):'perguntas esgotadas hoje';
+if(remaining<=0){cta.style.display='block';q.disabled=true;send.disabled=true;}}
+function add(text,cls){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;log.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'nearest'});}
+paint();
+form.addEventListener('submit',async e=>{e.preventDefault();const question=q.value.trim();if(!question)return;
+add(question,'me');q.value='';send.disabled=true;send.textContent='Pensando…';
+try{const r=await fetch('/api/oraculo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question,clientId:id})});
+const d=await r.json();
+add(d.answer||'O O Oráculo silenciou por um instante. Tente de novo ou fale com o Gabriel pelo formulário.','genie');
+if(typeof d.remaining==='number')remaining=d.remaining;
+if(d.exhausted)remaining=0;
+}catch{add('Sem conexão com a lâmpada agora. Fale com o Gabriel pelo formulário de contato do site.','genie');remaining=0;}
+paint();send.textContent='Perguntar';if(remaining>0){send.disabled=false;q.focus();}});
+</script>
+</body>
+</html>
