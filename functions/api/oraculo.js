@@ -53,7 +53,7 @@ function json(body, status = 200) {
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" },
   });
 }
-const FALLBACK = "O Gênio descansou por hoje. Fale direto com o Gabriel pelo formulário de contato do site que ele responde pessoalmente.";
+const FALLBACK = "O Oráculo silenciou por hoje. Fale direto com o Gabriel pelo formulário de contato do site que ele responde pessoalmente.";
 
 export async function onRequestPost({ request, env }) {
   try {
@@ -73,7 +73,7 @@ export async function onRequestPost({ request, env }) {
 
     const kind = classify(question);
     if (kind === "invalid") return json({ ok: false, error: "pergunta", answer: "Faça uma pergunta curta, de até 400 caracteres." }, 400);
-    if (kind === "abuse") return json({ ok: true, answer: "Esse pergunta o Gênio não realiza. Pergunte sobre e-commerce, gestão ou IA que eu ajudo — sem gastar seu pergunta.", remaining: null, exhausted: false });
+    if (kind === "abuse") return json({ ok: true, answer: "Essa pergunta o Oráculo não responde. Pergunte sobre e-commerce, gestão ou IA que eu ajudo — sem gastar sua pergunta.", remaining: null, exhausted: false });
     if (kind === "offtopic") return json({ ok: true, answer: "Fora da minha lâmpada! Só respondo sobre e-commerce, gestão de negócio e IA aplicada. Esse não gastou seu pergunta — tente de novo.", remaining: null, exhausted: false });
 
     // Degrada fechado: sem contador ou sem IA, não responde ilimitado.
