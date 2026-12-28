@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Planilha Pro para vendedores de marketplace: precificação multicanal, alerta de degrau de taxas, estoque, ads, DRE e simulador da reforma tributária." />
+    <link rel="canonical" href="https://www.uteshi.com.br/planilha-pro/" />
+    <meta property="og:title" content="Planilha Pro para Vendedores de Marketplace" />
+    <meta property="og:description" content="Planilha Pro para vendedores de marketplace: precificação multicanal, alerta de degrau de taxas, estoque, ads, DRE e simulador da reforma tributária." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.uteshi.com.br/planilha-pro/" />
+    <link rel="icon" href="data:," />
+    <title>Planilha Pro para Vendedores de Marketplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#232323; --bg2:#1b1b1b; --panel:#2b2b2b; --panel2:#303030;
+        --line:rgba(255,255,255,.11); --text:#f5f2ec; --muted:#c9c2b8; --faint:#9d968c;
+        --orange:#ff8c00; --orange2:#ffa500; --gold:#cca546; --green:#37d67a; --red:#ff6b5e;
+        --radius:18px;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0; background:var(--bg); color:var(--text);
+        font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+        line-height:1.55; -webkit-font-smoothing:antialiased;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+        overflow-x:hidden;
+      }
+      /* grade sutil de planilha ao fundo do topo */
+      .topo{
+        background:
+          linear-gradient(rgba(255,140,0,.055) 1px,transparent 1px),
+          linear-gradient(90deg,rgba(255,140,0,.055) 1px,transparent 1px),
+          radial-gradient(900px 480px at 85% -10%,rgba(255,140,0,.20),transparent 60%),
+          radial-gradient(700px 420px at -10% 20%,rgba(204,165,70,.12),transparent 60%),
+          linear-gradient(180deg,#262626,var(--bg));
+        background-size:44px 44px,44px 44px,auto,auto,auto;
+        border-bottom:1px solid var(--line);
+      }
+      .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+      section{padding:64px 0}
+      h1,h2,h3{line-height:1.12;margin:0}
+      h2{font-size:clamp(1.65rem,4.5vw,2.5rem);font-weight:800;letter-spacing:-.02em}
+      h2 .destaque{color:var(--orange2)}
+      .lead{color:var(--muted);font-size:clamp(1rem,2.4vw,1.13rem);max-width:62ch}
+      .secao-cab{margin-bottom:34px}
+      .secao-cab p{margin:12px 0 0}
+
+      /* ---------- hero ---------- */
+      .hero{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center;padding:56px 0 64px}
+      .produto{
+        display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border:1px solid rgba(255,140,0,.45);
+        border-radius:999px;background:rgba(255,140,0,.10);color:#ffcf99;
+        font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+      }
+      .produto::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--orange);flex:none}
+      h1{font-size:clamp(2.15rem,6vw,3.7rem);font-weight:900;letter-spacing:-.03em;margin:20px 0 16px}
+      h1 .destaque{color:var(--orange2)}
+      .sub{color:var(--muted);font-size:clamp(1.02rem,2.6vw,1.2rem);margin:0;max-width:54ch}
+      .sub strong{color:var(--text)}
+      .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:30px}
+      .preco-hero{display:flex;flex-direction:column;line-height:1.15}
+      .preco-hero b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:2.5rem;letter-spacing:.02em;color:#fff}
+      .preco-hero span{color:var(--faint);font-size:.85rem;font-weight:600}
+      .selos{display:flex;flex-wrap:wrap;gap:8px 18px;margin:24px 0 0;padding:0;list-style:none;color:var(--muted);font-size:.92rem;font-weight:600}
+      .selos li{display:flex;align-items:center;gap:7px}
+      .selos svg{flex:none}
+
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;
+        padding:14px 28px;border-radius:14px;border:0;cursor:pointer;text-decoration:none;
+        background:linear-gradient(135deg,var(--orange2),var(--orange));color:#1d1200;
+        font-family:inherit;font-size:1.02rem;font-weight:800;letter-spacing:.01em;
+        box-shadow:0 12px 30px rgba(255,140,0,.28);
+        transition:transform .15s ease,box-shadow .15s ease;
+      }
+      .btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(255,140,0,.36)}
+      .btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,button:focus-visible{
+        outline:3px solid rgba(255,165,0,.75);outline-offset:3px;
+      }
+
+      /* ---------- calculadora ---------- */
+      .calc{
+        background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+        border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:26px;
+        backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+        box-shadow:0 30px 60px rgba(0,0,0,.45);
+      }
+      .calc-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+      .calc-cab h2{font-size:1.18rem;font-weight:800}
+      .calc-cab p{margin:4px 0 0;color:var(--faint);font-size:.86rem}
+      .tag-shopee{
+        flex:none;padding:5px 11px;border-radius:999px;background:rgba(255,140,0,.16);
+        border:1px solid rgba(255,140,0,.5);color:#ffcf99;font-size:.78rem;font-weight:800;letter-spacing:.05em;
+      }
+      .preco-linha{display:flex;align-items:flex-end;gap:14px;margin-top:22px;flex-wrap:wrap}
+      .preco-linha label{font-size:.82rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+      .preco-input{display:flex;align-items:baseline;gap:6px}
+      .preco-input span{font-family:"Bebas Neue",sans-serif;font-size:1.6rem;color:var(--orange2)}
+      .preco-input input{
+        width:150px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;
+        color:#fff;font-family:"Bebas Neue",sans-serif;font-size:2.6rem;line-height:1;
+        padding:8px 12px 4px;min-height:54px;
+      }
+      input[type="range"]{
+        -webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:6px 0 0;
+      }
+      input[type="range"]::-webkit-slider-runnable-track{height:8px;border-radius:99px;
+        background:linear-gradient(90deg,var(--orange) var(--fill,35%),rgba(255,255,255,.16) var(--fill,35%))}
+      input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;
+        background:#fff;border:7px solid var(--orange);box-shadow:0 4px 14px rgba(0,0,0,.5)}
+      input[type="range"]::-moz-range-track{height:8px;border-radius:99px;background:rgba(255,255,255,.16)}
+      input[type="range"]::-moz-range-progress{height:8px;border-radius:99px;background:var(--orange)}
+      input[type="range"]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:6px solid var(--orange)}
+      .atalhos{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+      .atalhos button{
+        min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+        background:rgba(255,255,255,.05);color:var(--muted);font-family:inherit;font-weight:700;font-size:.88rem;cursor:pointer;
+      }
+      .atalhos button:hover{border-color:rgba(255,140,0,.6);color:#fff}
+      .atalhos button.ativo{background:rgba(255,140,0,.18);border-color:var(--orange);color:#ffcf99}
+
+      .conta{margin-top:20px;border-top:1px dashed rgba(255,255,255,.18);padding-top:16px;display:grid;gap:9px}
+      .conta .linha{display:flex;justify-content:space-between;gap:16px;font-size:.97rem;color:var(--muted)}
+      .conta .linha b{color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+      .conta .linha .neg{color:var(--red)}
+      .faixa{font-size:.82rem;color:var(--faint)}
+      .sobra{
+        margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:16px;
+        background:rgba(55,214,122,.10);border:1px solid rgba(55,214,122,.4);border-radius:14px;padding:14px 16px;
+      }
+      .sobra span{font-weight:700;font-size:.95rem}
+      .sobra small{display:block;color:var(--muted);font-weight:500;font-size:.8rem}
+      .sobra b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:2.3rem;color:var(--green);white-space:nowrap;line-height:1}
+      .barra{height:10px;border-radius:99px;background:rgba(255,107,94,.35);overflow:hidden;margin-top:12px}
+      .barra i{display:block;height:100%;background:linear-gradient(90deg,#2bb673,var(--green));border-radius:99px;transition:width .25s ease}
+      .barra-legenda{display:flex;justify-content:space-between;font-size:.78rem;color:var(--faint);margin-top:6px;font-weight:600}
+
+      .alerta{
+        margin-top:16px;border-radius:14px;padding:15px 16px;font-size:.96rem;line-height:1.5;
+        border:1px solid rgba(255,165,0,.55);background:rgba(255,140,0,.13);
+      }
+      .alerta strong{color:#ffcf99}
+      .alerta .ganho{color:var(--green);font-weight:800}
+      .alerta.ok{border-color:var(--line);background:rgba(255,255,255,.04);color:var(--muted)}
+      .alerta.ok strong{color:var(--text)}
+      .calc-nota{margin:16px 0 0;font-size:.8rem;color:var(--faint);line-height:1.5}
+
+      /* ---------- comparativo ---------- */
+      .comparativo{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch;margin-top:8px}
+      .caso{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+      .caso.melhor{border-color:rgba(55,214,122,.55);background:linear-gradient(180deg,rgba(55,214,122,.09),var(--panel))}
+      .caso .rotulo{font-size:.8rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+      .caso.melhor .rotulo{color:var(--green)}
+      .caso .valor{font-family:"Bebas Neue",sans-serif;font-size:3rem;line-height:1.05;margin:8px 0 2px}
+      .caso p{margin:0;color:var(--muted);font-size:.95rem}
+      .caso .fica{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.16);font-weight:700}
+      .caso .fica b{color:var(--green);font-size:1.25rem}
+      .caso:not(.melhor) .fica b{color:var(--text)}
+      .versus{align-self:center;font-family:"Bebas Neue",sans-serif;font-size:1.5rem;color:var(--gold);
+        border:1px solid rgba(204,165,70,.5);border-radius:50%;width:52px;height:52px;display:grid;place-items:center;background:var(--bg2)}
+      .comparativo-nota{margin-top:18px;color:var(--muted);font-size:1rem}
+      .comparativo-nota strong{color:#ffcf99}
+
+      /* ---------- abas ---------- */
+      .abas{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;margin:0;padding:0;list-style:none}
+      .abas li{display:flex;gap:18px;padding:22px 4px;border-bottom:1px solid var(--line)}
+      .abas .num{font-family:"Bebas Neue",sans-serif;font-size:1.9rem;line-height:1;color:var(--orange);flex:none;width:38px}
+      .abas h3{font-size:1.06rem;font-weight:800}
+      .abas p{margin:5px 0 0;color:var(--muted);font-size:.95rem}
+
+      /* ---------- como funciona ---------- */
+      .como{background:var(--bg2);border-block:1px solid var(--line)}
+      .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+      .passo{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+      .passo .celula{
+        display:inline-block;padding:7px 13px;border-radius:9px;font-weight:800;font-size:.88rem;margin-bottom:14px;
+        background:#ffe3c2;color:#7a3d00;border:1px solid #ffb35c;
+      }
+      .passo .celula.protegida{background:#333;color:#d8d2c6;border-color:rgba(255,255,255,.22)}
+      .passo .celula.entrega{background:rgba(204,165,70,.16);color:#ecd28f;border-color:rgba(204,165,70,.55)}
+      .passo h3{font-size:1.05rem;font-weight:800;margin-bottom:7px}
+      .passo p{margin:0;color:var(--muted);font-size:.95rem}
+      .formatos{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;padding:0;list-style:none}
+      .formatos li{padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);font-weight:700;font-size:.9rem}
+
+      /* ---------- para quem ---------- */
+      .quem{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+      .quem .coluna{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:var(--panel)}
+      .quem .coluna.sim{border-color:rgba(55,214,122,.45)}
+      .quem h3{font-size:1.15rem;font-weight:800;margin-bottom:16px}
+      .quem ul{margin:0;padding:0;list-style:none;display:grid;gap:13px;color:var(--muted)}
+      .quem li{display:flex;gap:11px;align-items:flex-start}
+      .quem li svg{flex:none;margin-top:3px}
+
+      /* ---------- oferta ---------- */
+      .oferta{
+        background:
+          radial-gradient(800px 400px at 50% -20%,rgba(255,140,0,.22),transparent 65%),
+          linear-gradient(180deg,#282828,var(--bg2));
+        border-block:1px solid var(--line);
+      }
+      .oferta-grade{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+      .inclui{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:12px;color:var(--muted);font-size:1rem}
+      .inclui li{display:flex;gap:11px;align-items:flex-start}
+      .inclui svg{flex:none;margin-top:3px}
+      .inclui strong{color:var(--text)}
+      .cartao-preco{
+        background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
+        border:1px solid rgba(255,165,0,.45);border-radius:22px;padding:30px;text-align:center;
+        box-shadow:0 30px 60px rgba(0,0,0,.45);
+      }
+      .cartao-preco .rotulo{font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffcf99}
+      .cartao-preco .valor{font-family:"Bebas Neue",sans-serif;font-size:4.6rem;line-height:1;margin:10px 0 2px}
+      .cartao-preco .valor small{font-size:1.7rem;color:var(--orange2)}
+      .cartao-preco .unico{color:var(--muted);font-weight:600;margin:0 0 20px}
+      .cartao-preco .btn{width:100%;font-size:1.08rem;min-height:60px}
+      .pagamento{margin:16px 0 0;color:var(--faint);font-size:.9rem;font-weight:600}
+      .bump{
+        margin-top:22px;text-align:left;border:1px dashed rgba(204,165,70,.6);border-radius:14px;
+        padding:16px;background:rgba(204,165,70,.07);font-size:.93rem;color:var(--muted);
+      }
+      .bump strong{color:#ecd28f}
+      .bump .bump-preco{color:#fff;font-weight:800;white-space:nowrap}
+      .garantia{display:flex;gap:14px;align-items:center;margin-top:22px;text-align:left}
+      .garantia .selo{
+        flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;text-align:center;
+        border:2px solid var(--gold);color:#ecd28f;font-family:"Bebas Neue",sans-serif;font-size:1.05rem;line-height:1.05;
+        background:rgba(204,165,70,.10);
+      }
+      .garantia p{margin:0;color:var(--muted);font-size:.92rem}
+      .garantia strong{color:var(--text)}
+      .checkout-nota{margin:14px 0 0;font-size:.8rem;color:var(--faint)}
+
+      /* ---------- faq ---------- */
+      .faq{max-width:820px}
+      .faq details{border-bottom:1px solid var(--line)}
+      .faq summary{
+        cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;
+        padding:20px 4px;font-weight:700;font-size:1.02rem;min-height:44px;
+      }
+      .faq summary::-webkit-details-marker{display:none}
+      .faq summary::after{content:"+";font-family:"Bebas Neue",sans-serif;font-size:1.6rem;color:var(--orange);flex:none;line-height:1}
+      .faq details[open] summary::after{content:"–"}
+      .faq details p{margin:0;padding:0 4px 20px;color:var(--muted);max-width:68ch}
+
+      footer{border-top:1px solid var(--line);background:var(--bg2);padding:36px 0 44px;color:var(--faint);font-size:.88rem}
+      footer p{margin:0 0 10px;max-width:78ch}
+      footer .assinatura{color:var(--gold);font-weight:700;letter-spacing:.03em}
+      footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+      /* ---------- CTA fixo mobile ---------- */
+      .cta-fixo{display:none}
+      @media (max-width:900px){
+        .hero{grid-template-columns:1fr;gap:36px;padding:40px 0 52px}
+        .oferta-grade{grid-template-columns:1fr;gap:32px}
+        .passos{grid-template-columns:1fr}
+      }
+      @media (max-width:760px){
+        section{padding:48px 0}
+        .abas{grid-template-columns:1fr}
+        .quem{grid-template-columns:1fr}
+        .comparativo{grid-template-columns:1fr}
+        .versus{justify-self:center}
+        .calc{padding:20px}
+        .cartao-preco{padding:24px 20px}
+        body{padding-bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+        .cta-fixo{
+          display:flex;align-items:center;gap:14px;position:fixed;left:0;right:0;bottom:0;z-index:50;
+          padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+          background:rgba(27,27,27,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+          border-top:1px solid rgba(255,165,0,.4);
+        }
+        .cta-fixo .valor-fixo{line-height:1.1;flex:none}
+        .cta-fixo .valor-fixo b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:1.7rem;display:block}
+        .cta-fixo .valor-fixo span{font-size:.72rem;color:var(--faint);font-weight:700}
+        .cta-fixo .btn{flex:1;min-height:52px;padding:12px 16px}
+      }
+      @media (prefers-reduced-motion:reduce){
+        html{scroll-behavior:auto}
+        .btn,.barra i{transition:none}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topo">
+      <div class="wrap">
+        <header class="hero">
+          <div>
+            <span class="produto">Planilha Pro · Marketplace</span>
+            <h1>Você sabe quanto <span class="destaque">sobra de verdade</span> em cada venda?</h1>
+            <p class="sub">
+              As taxas mudam por faixa de preço na <strong>Shopee, no Mercado Livre e no TikTok Shop</strong> —
+              e é aí que muita venda “boa” vira prejuízo sem você perceber. A Planilha Pro faz a conta
+              automática em todos os canais <strong>antes de você anunciar</strong>.
+            </p>
+            <div class="hero-cta">
+              <a class="btn" href="https://chk.eduzz.com/7h4axt3d">Quero a Planilha Pro</a>
+              <div class="preco-hero">
+                <b>R$ 29,90</b>
+                <span>pagamento único · sem mensalidade</span>
+              </div>
+            </div>
+            <ul class="selos">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z" fill="#ffa500"/></svg>Acesso imediato</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z" stroke="#cca546" stroke-width="2"/><path d="m9 12 2 2 4-4" stroke="#cca546" stroke-width="2" stroke-linecap="round"/></svg>Garantia de 7 dias</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2" stroke="#ffa500" stroke-width="2"/><path d="M3 10h18" stroke="#ffa500" stroke-width="2"/></svg>Pix, cartão ou boleto</li>
+            </ul>
+          </div>
+
+          <div class="calc" aria-label="Demonstração interativa das taxas da Shopee">
+            <div class="calc-cab">
+              <div>
+                <h2>Teste agora: o degrau da Shopee</h2>
+                <p>Arraste o preço e veja quanto as taxas comem.</p>
+              </div>
+              <span class="tag-shopee">SHOPEE</span>
+            </div>
+
+            <div class="preco-linha">
+              <div>
+                <label for="preco-numero">Preço de venda</label>
+                <div class="preco-input">
+                  <span>R$</span>
+                  <input id="preco-numero" type="text" value="84,90" inputmode="decimal" autocomplete="off" aria-label="Preço de venda em reais" />
+                </div>
+              </div>
+            </div>
+            <input id="preco-slider" type="range" min="20" max="220" step="0.01" value="84.90" aria-label="Preço de venda na Shopee, de 20 a 220 reais" />
+            <div class="atalhos" role="group" aria-label="Preços de exemplo">
+              <button type="button" data-preco="79.99">R$ 79,99</button>
+              <button type="button" data-preco="84.90">R$ 84,90</button>
+              <button type="button" data-preco="99.99">R$ 99,99</button>
+              <button type="button" data-preco="109.90">R$ 109,90</button>
+              <button type="button" data-preco="199.99">R$ 199,99</button>
+            </div>
+
+            <div class="conta">
+              <div class="linha"><span>Comissão <span class="faixa" id="faixa-comissao"></span></span><b class="neg" id="valor-comissao">–</b></div>
+              <div class="linha"><span>Taxa fixa por item</span><b class="neg" id="valor-fixa">–</b></div>
+              <div class="linha"><span>Total de taxas Shopee</span><b class="neg" id="valor-taxas">–</b></div>
+            </div>
+
+            <div class="sobra">
+              <span>Sobra para você<small>antes de custo, imposto e ads</small></span>
+              <b id="valor-sobra">–</b>
+            </div>
+            <div class="barra" aria-hidden="true"><i id="barra-sobra"></i></div>
+            <div class="barra-legenda"><span id="legenda-sobra"></span><span id="legenda-taxas"></span></div>
+
+            <div class="alerta" id="alerta-degrau" role="status"></div>
+
+            <p class="calc-nota">
+              Exemplo só com as taxas da Shopee conferidas em dez/2026, antes de custo do produto, imposto e
+              anúncios. Os marketplaces podem mudar as tabelas — na planilha, os parâmetros são editáveis e a
+              conta se atualiza sozinha.
+            </p>
+          </div>
+        </header>
+      </div>
+    </div>
+
+    <main>
+      <section aria-labelledby="titulo-degrau">
+        <div class="wrap">
+          <div class="secao-cab">
+            <h2 id="titulo-degrau">Vender mais caro nem sempre é <span class="destaque">ganhar mais</span></h2>
+            <p class="lead">
+              Quando o preço cruza uma faixa, a taxa fixa salta de uma vez. O resultado: um anúncio a
+              R$ 84,90 pode deixar menos dinheiro no seu bolso do que o mesmo produto a R$ 79,99.
+            </p>
+          </div>
+          <div class="comparativo">
+            <article class="caso">
+              <span class="rotulo">Preço “mais alto”</span>
+              <div class="valor">R$ 84,90</div>
+              <p>Faixa de R$ 80 a R$ 99,99: comissão de 14% + taxa fixa de R$ 16,00 por item.</p>
+              <p class="fica">Sobram <b>R$ 57,01</b> antes dos outros custos</p>
+            </article>
+            <div class="versus" aria-hidden="true">VS</div>
+            <article class="caso melhor">
+              <span class="rotulo">Logo abaixo do corte</span>
+              <div class="valor">R$ 79,99</div>
+              <p>Faixa até R$ 79,99: comissão de 20% + taxa fixa de R$ 4,50 por item.</p>
+              <p class="fica">Sobram <b>R$ 59,49</b> — R$ 2,48 a mais por venda</p>
+            </article>
+          </div>
+          <p class="comparativo-nota">
+            <strong>É esse tipo de conta que a Planilha Pro faz por você</strong> — em todos os canais, para
+            cada produto, com alerta quando baixar o preço para logo abaixo do corte deixa mais dinheiro.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="titulo-abas" style="padding-top:0">
+        <div class="wrap">
+          <div class="secao-cab">
+            <h2 id="titulo-abas">O que tem dentro: <span class="destaque">8 abas</span> que trabalham juntas</h2>
+            <p class="lead">Precificação, Reforma Tributária e gestão da operação em um arquivo só — sem você precisar montar fórmula nenhuma.</p>
+          </div>
+          <ol class="abas">
+            <li>
+              <span class="num">01</span>
+              <div>
+                <h3>Precificação multicanal</h3>
+                <p>Shopee, Mercado Livre, TikTok Shop, Amazon, Magalu e Shein lado a lado, com preço mínimo e preço sugerido para a margem que você quer.</p>
+              </div>
+            </li>
+            <li>
+              <span class="num">02</span>
+              <div>
+                <h3>Alerta de degrau</h3>
+                <p>Avisa quando o preço está logo acima de um corte de faixa e baixar um pouco deixaria mais dinheiro na venda.</p>
+              </div>
+            </li>
+            <li>
+              <span class="num">03</span>
+              <div>
+                <h3>Dashboard</h3>
+                <p>Os números principais da operação em uma tela: vendas, margem e o que merece atenção primeiro.</p>
+              </div>
+            </li>
+            <li>
+              <span class="num">04</span>
+              <div>
+                <h3>Estoque e Curva ABC</h3>
+                <p>Controle de estoque com classificação ABC para saber quais produtos puxam o faturamento e quais só ocupam prateleira.</p>
+              </div>
+            </li>
+            <li>
+              <span class="num">05</span>
+              <div>
+                <h3>Simulador de Ads</h3>
+                <p>ACOS máximo que o produto aguenta e sinal claro de quando escalar a campanha e quando pausar.</p>
+              </div>
+            </li>
+            <li>
+              <span class="num">06</span>
+              <div>
+                <h3>DRE e meta de lucro</h3>
+                <p>Resultado do mês organizado e a distância até a sua meta, sem esperar o fechamento para descobrir o prejuízo.</p>
+              </div>
+            </li>
+            <li>
+              <span class="num">07</span>
+              <div>
+                <h3>Simulador da Reforma Tributária (IBS/CBS)</h3>
+                <p>Estimativa do impacto do novo imposto no seu preço para você se preparar antes. É simulação, não consultoria tributária.</p>
+              </div>
+            </li>
+            <li>
+              <span class="num">08</span>
+              <div>
+                <h3>Fornecedores por nicho</h3>
+                <p>Lista de fornecedores com site oficial e data de conferência, para você validar a fonte antes de comprar.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="como" aria-labelledby="titulo-como">
+        <div class="wrap">
+          <div class="secao-cab">
+            <h2 id="titulo-como">Você preenche. <span class="destaque">A planilha calcula.</span></h2>
+          </div>
+          <div class="passos">
+            <article class="passo">
+              <span class="celula">Células laranja claro</span>
+              <h3>Só o que é seu entra aqui</h3>
+              <p>Custo do produto, frete, imposto e margem desejada. É só preencher as células laranja claro — nada de fórmula para escrever ou quebrar.</p>
+            </article>
+            <article class="passo">
+              <span class="celula protegida">Resultados protegidos</span>
+              <h3>A conta não desmonta</h3>
+              <p>As células de resultado são protegidas contra edição acidental. Se um marketplace mudar a taxa, você ajusta o parâmetro e tudo recalcula.</p>
+            </article>
+            <article class="passo">
+              <span class="celula entrega">Entrega imediata</span>
+              <h3>Abre e já usa</h3>
+              <p>Você recebe por e-mail, logo após a confirmação do pagamento, um guia em PDF com o link para fazer a sua cópia da planilha no Google Sheets. É só abrir e usar.</p>
+            </article>
+          </div>
+          <ul class="formatos">
+            <li>Guia em PDF</li>
+            <li>Cópia no Google Sheets</li>
+            <li>Acesso imediato por e-mail</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="titulo-quem">
+        <div class="wrap">
+          <div class="secao-cab">
+            <h2 id="titulo-quem">Para quem é — <span class="destaque">e para quem não é</span></h2>
+          </div>
+          <div class="quem">
+            <div class="coluna sim">
+              <h3>É para você se…</h3>
+              <ul>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="#37d67a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Você vende em marketplace e hoje precifica <strong>no chute</strong>, copiando o preço do concorrente.</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="#37d67a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Você vende como <strong>CPF, MEI ou Simples Nacional</strong> e quer saber a margem real por canal.</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="#37d67a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Você quer decidir preço, ads e estoque com número na tela — não com sensação.</span></li>
+              </ul>
+            </div>
+            <div class="coluna">
+              <h3>Não é para você se…</h3>
+              <ul>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round"/></svg><span>Você procura um <strong>ERP</strong> com emissão de nota e integração automática com os marketplaces. Isto é uma planilha de gestão e precificação.</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round"/></svg><span>Você espera <strong>lucro garantido</strong>. A planilha mostra a conta certa; o resultado depende do seu produto, preço e operação.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="oferta" id="checkout" aria-labelledby="titulo-oferta">
+        <div class="wrap oferta-grade">
+          <div>
+            <h2 id="titulo-oferta">Planilha Pro para Vendedores de Marketplace</h2>
+            <p class="lead" style="margin-top:14px">
+              Precificação, Reforma Tributária e gestão em um arquivo só — pelo preço de uma venda mal
+              precificada que ela evita.
+            </p>
+            <ul class="inclui">
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="#ffa500" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>As 8 abas completas</strong>: precificação multicanal, degrau, dashboard, estoque/ABC, ads, DRE, reforma tributária e fornecedores.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="#ffa500" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Guia em PDF com o link para fazer a sua cópia no Google Sheets</strong>, com acesso imediato por e-mail.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="#ffa500" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Parâmetros de taxas editáveis</strong> para acompanhar as mudanças dos marketplaces.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="#ffa500" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Acesso imediato</strong> após a confirmação do pagamento, direto no seu e-mail.</span></li>
+            </ul>
+          </div>
+
+          <div class="cartao-preco">
+            <span class="rotulo">Pagamento único</span>
+            <div class="valor"><small>R$</small> 29,90</div>
+            <p class="unico">Sem mensalidade. É seu para sempre.</p>
+            <a class="btn" href="https://chk.eduzz.com/7h4axt3d" aria-label="Comprar a Planilha Pro por R$ 29,90">Quero a Planilha Pro agora</a>
+            <p class="pagamento">Pix · Cartão de crédito · Boleto</p>
+
+            <div class="bump">
+              <strong>No checkout, se quiser, adicione por <span class="bump-preco">+ R$ 19,90</span>:</strong>
+              lista expandida de fornecedores por nicho com site oficial conferido + a planilha atualizada
+              sempre que Shopee, Mercado Livre ou TikTok Shop mudarem as taxas, por 12 meses.
+            </div>
+
+            <div class="garantia">
+              <span class="selo">7<br />dias</span>
+              <p><strong>Garantia incondicional de 7 dias.</strong> Se não servir para a sua operação, peça o reembolso dentro do prazo e devolvemos o valor.</p>
+            </div>
+            <p class="checkout-nota">Checkout seguro via Eduzz.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="titulo-faq">
+        <div class="wrap">
+          <div class="secao-cab">
+            <h2 id="titulo-faq">Perguntas frequentes</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Funciona no celular e no computador?</summary>
+              <p>Sim. A planilha abre no Google Sheets, então você usa a mesma cópia no computador e no celular, direto na sua conta Google.</p>
+            </details>
+            <details>
+              <summary>Preciso saber fórmula de planilha?</summary>
+              <p>Não. Você só preenche as células laranja claro com os seus números (custo, frete, imposto, margem). As fórmulas já vêm prontas e os resultados são protegidos para não quebrar sem querer. O guia em PDF mostra o passo a passo.</p>
+            </details>
+            <details>
+              <summary>E se a Shopee, o Mercado Livre ou o TikTok mudarem as taxas?</summary>
+              <p>As taxas ficam em parâmetros editáveis: mudou a tabela, você atualiza o parâmetro e todas as contas recalculam. E com o adicional do checkout, você recebe a planilha já atualizada a cada mudança de taxas por 12 meses.</p>
+            </details>
+            <details>
+              <summary>Serve para quem vende como MEI ou CPF?</summary>
+              <p>Serve. A planilha foi pensada para quem vende como CPF, MEI ou Simples Nacional, com campo de imposto ajustável à sua realidade.</p>
+            </details>
+            <details>
+              <summary>Como recebo depois de pagar?</summary>
+              <p>A entrega é automática por e-mail logo após a confirmação do pagamento: você recebe um guia em PDF com o link para fazer a sua cópia da planilha no Google Sheets e já começar a usar.</p>
+            </details>
+            <details>
+              <summary>E se eu não gostar?</summary>
+              <p>Você tem 7 dias de garantia incondicional. Dentro desse prazo, é só pedir o reembolso e devolvemos o valor pago.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p class="assinatura">Planilha Pro para Vendedores de Marketplace</p>
+        <p>Suporte: <a href="mailto:contato@uteshi.com.br">contato@uteshi.com.br</a> · Consultoria Uteshi</p>
+        <p>
+          Shopee, Mercado Livre, TikTok Shop, Amazon, Magalu e Shein são marcas de seus respectivos donos;
+          este produto não tem vínculo nem é endossado por essas empresas. As taxas exibidas são exemplos
+          conferidos em dez/2026 e podem mudar — confira sempre a tabela vigente no seu painel de vendedor.
+        </p>
+        <p>
+          A planilha é uma ferramenta de cálculo e gestão. Ela não garante lucro nem substitui consultoria
+          contábil ou tributária; os resultados dependem do seu produto, dos seus preços e da sua operação.
+        </p>
+      </div>
+    </footer>
+
+    <div class="cta-fixo">
+      <div class="valor-fixo"><b>R$ 29,90</b><span>pagamento único</span></div>
+      <a class="btn" href="https://chk.eduzz.com/7h4axt3d">Quero a Planilha Pro</a>
+    </div>
+
+    <script>
+      (function () {
+        var slider = document.getElementById("preco-slider");
+        var numero = document.getElementById("preco-numero");
+        var elFaixa = document.getElementById("faixa-comissao");
+        var elComissao = document.getElementById("valor-comissao");
+        var elFixa = document.getElementById("valor-fixa");
+        var elTaxas = document.getElementById("valor-taxas");
+        var elSobra = document.getElementById("valor-sobra");
+        var elBarra = document.getElementById("barra-sobra");
+        var elLegSobra = document.getElementById("legenda-sobra");
+        var elLegTaxas = document.getElementById("legenda-taxas");
+        var elAlerta = document.getElementById("alerta-degrau");
+        var atalhos = document.querySelectorAll(".atalhos button");
+        var CORTES = [79.99, 99.99, 199.99];
+
+        function brl(v) {
+          return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+
+        // Faixas Shopee (dez/2026): comissão + taxa fixa por item
+        function taxaShopee(preco) {
+          if (preco < 9) return { pct: 0.20, fixa: preco / 2, faixa: "abaixo de R$ 9,00" };
+          if (preco <= 79.99) return { pct: 0.20, fixa: 4.50, faixa: "até R$ 79,99" };
+          if (preco <= 99.99) return { pct: 0.14, fixa: 16.00, faixa: "R$ 80,00 a R$ 99,99" };
+          if (preco <= 199.99) return { pct: 0.14, fixa: 20.00, faixa: "R$ 100,00 a R$ 199,99" };
+          return { pct: 0.14, fixa: 26.00, faixa: "R$ 200,00 ou mais" };
+        }
+        function sobra(preco) {
+          var t = taxaShopee(preco);
+          return preco - preco * t.pct - t.fixa;
+        }
+
+        function atualizar(preco, origem) {
+          preco = Math.min(220, Math.max(20, Math.round(preco * 100) / 100));
+          var t = taxaShopee(preco);
+          var comissao = preco * t.pct;
+          var taxas = comissao + t.fixa;
+          var resto = preco - taxas;
+          var pctSobra = Math.max(0, Math.min(100, (resto / preco) * 100));
+
+          if (origem !== "slider") slider.value = preco;
+          if (origem !== "numero") numero.value = preco.toFixed(2).replace(".", ",");
+          slider.style.setProperty("--fill", ((preco - 20) / 200 * 100) + "%");
+          slider.setAttribute("aria-valuetext", brl(preco));
+
+          elFaixa.textContent = "(" + Math.round(t.pct * 100) + "% · faixa " + t.faixa + ")";
+          elComissao.textContent = "− " + brl(comissao);
+          elFixa.textContent = "− " + brl(t.fixa);
+          elTaxas.textContent = "− " + brl(taxas);
+          elSobra.textContent = brl(resto);
+          elBarra.style.width = pctSobra + "%";
+          elLegSobra.textContent = "Você fica com " + pctSobra.toFixed(0) + "% do preço";
+          elLegTaxas.textContent = "Taxas: " + (100 - pctSobra).toFixed(0) + "%";
+
+          // Alerta de degrau: baixar para logo abaixo de um corte deixa mais?
+          var melhor = null;
+          for (var i = 0; i < CORTES.length; i++) {
+            var corte = CORTES[i];
+            if (corte < preco) {
+              var ganho = sobra(corte) - resto;
+              if (ganho > 0.005 && (!melhor || ganho > melhor.ganho)) {
+                melhor = { corte: corte, ganho: ganho, resto: sobra(corte) };
+              }
+            }
+          }
+          if (melhor) {
+            elAlerta.className = "alerta";
+            elAlerta.innerHTML =
+              "<strong>Alerta de degrau:</strong> baixando o preço para <strong>" + brl(melhor.corte) +
+              "</strong>, você fica com <strong>" + brl(melhor.resto) + "</strong> — " +
+              "<span class=\"ganho\">" + brl(melhor.ganho) + " a mais por venda</span>, " +
+              "mesmo vendendo mais barato. É esse aviso que a planilha faz sozinha, em todos os canais.";
+          } else {
+            elAlerta.className = "alerta ok";
+            elAlerta.innerHTML =
+              "<strong>Sem degrau vantajoso aqui.</strong> Neste preço, baixar para logo abaixo do corte " +
+              "não deixaria mais dinheiro. Arraste para perto de R$ 84,90 e veja o alerta aparecer.";
+          }
+
+          for (var j = 0; j < atalhos.length; j++) {
+            var ativo = Math.abs(parseFloat(atalhos[j].getAttribute("data-preco")) - preco) < 0.005;
+            atalhos[j].classList.toggle("ativo", ativo);
+          }
+        }
+
+        slider.addEventListener("input", function () { atualizar(parseFloat(slider.value), "slider"); });
+        numero.addEventListener("input", function () {
+          var v = parseFloat(String(numero.value).replace(",", "."));
+          if (!isNaN(v)) atualizar(v, "numero");
+        });
+        numero.addEventListener("blur", function () { atualizar(parseFloat(slider.value)); });
+        for (var k = 0; k < atalhos.length; k++) {
+          atalhos[k].addEventListener("click", function () {
+            atualizar(parseFloat(this.getAttribute("data-preco")));
+          });
+        }
+
+        atualizar(84.90);
+      })();
+    </script>
+  </body>
+</html>
